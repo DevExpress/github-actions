@@ -65,6 +65,7 @@ jobs:
             validate-lock-files
             validate-node-versions
             dep-audit
+            add-sbom-readme-links
           TAGS: |
             get-changed-files
             pr-filter
