@@ -46,20 +46,24 @@ commit() {
 # One push can bring several commits, so publish each one after the commit
 # recorded by the last publish (HEAD is its pin commit), or just $SHA if none is.
 PREV_SHA=$(git log -1 --format='%(trailers:key=Source-Commit,valueonly)' HEAD~1 2>/dev/null || true)
-for SHA in $(git rev-list --reverse --first-parent "${PREV_SHA:-$SHA~1}..$SHA"); do
-  (cd "$BUILD" && git checkout -q "$SHA" && pnpm install --frozen-lockfile && pnpm dist)
+SHAS=$(git rev-list --reverse --first-parent "${PREV_SHA:-$SHA~1}..$SHA")
+for SHA in $SHAS; do
+  # Drop the previous commit's output: tsc keeps stale files, and they would get bundled.
+  (cd "$BUILD" && git clean -fdxq -e node_modules && git checkout -q "$SHA" && pnpm install --frozen-lockfile && pnpm dist)
 
   # Remove every published action, so ones dropped from $ACTION_DIRS don't linger.
   find . -mindepth 1 -maxdepth 1 -type d ! -name .git ! -name .github -exec rm -rf {} +
 
-  # Copy each built action into place.
+  # Copy each built action into place. The lists come from the newest commit, so older ones may lack some entries.
   for name in $ACTION_DIRS; do
+    [ -d "$BUILD/$name" ] || { echo "Skipping $name: not in $SHA"; continue; }
     cp -r "$BUILD/$name" "$name"
   done
 
   # Reusable workflows must live at .github/workflows/<file> on GitHub
   mkdir -p .github/workflows
   for file in $WORKFLOW_FILES; do
+    [ -f "$BUILD/$file" ] || { echo "Skipping $file: not in $SHA"; continue; }
     cp "$BUILD/$file" ".github/workflows/$file"
   done
 
@@ -69,6 +73,7 @@ for SHA in $(git rev-list --reverse --first-parent "${PREV_SHA:-$SHA~1}..$SHA");
   # Pin our actions in the workflows to the commit just made: some repositories accept only full-length commit SHAs.
   ACTIONS_SHA=$(git rev-parse HEAD)
   for file in $WORKFLOW_FILES; do
+    [ -f ".github/workflows/$file" ] || continue
     sed "s|\(uses: DevExpress/github-actions/[^@]*\)@release|\1@$ACTIONS_SHA # release|" ".github/workflows/$file" > "$file.tmp" && mv "$file.tmp" ".github/workflows/$file"
   done
   commit -m "pin actions to ${ACTIONS_SHA:0:7}"
