@@ -23,7 +23,7 @@ set -euo pipefail
 
 WORKTREE="$(mktemp -d)"
 BUILD="$(mktemp -d)"
-trap 'for dir in "$WORKTREE" "$BUILD"; do git worktree remove --force "$dir" 2>/dev/null || rm -rf "$dir"; done' EXIT
+trap 'for dir in "$BUILD" "$WORKTREE"; do git worktree remove --force "$dir" 2>/dev/null || rm -rf "$dir"; done' EXIT
 
 git fetch origin "$BRANCH:refs/heads/$BRANCH" 2>/dev/null || true
 
@@ -51,8 +51,8 @@ for SHA in $SHAS; do
   # Drop the previous commit's output: tsc keeps stale files, and they would get bundled.
   (cd "$BUILD" && git clean -fdxq -e node_modules && git checkout -q "$SHA" && pnpm install --frozen-lockfile && pnpm dist)
 
-  # Remove every published action, so ones dropped from $ACTION_DIRS don't linger.
-  find . -mindepth 1 -maxdepth 1 -type d ! -name .git ! -name .github -exec rm -rf {} +
+  # Remove every published action and workflow, so dropped ones don't linger.
+  find . -mindepth 1 -maxdepth 1 -type d ! -name .git -exec rm -rf {} +
 
   # Copy each built action into place. The lists come from the newest commit, so older ones may lack some entries.
   for name in $ACTION_DIRS; do
