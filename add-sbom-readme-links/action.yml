@@ -1,0 +1,18 @@
+name: add-sbom-readme-links
+description: Add a "Software Bill of Materials (SBOM)" section, with a link to the SBOM of the package version, to package READMEs. Run it before packing.
+
+inputs:
+  path:
+    description: Directory that contains package.json. README paths are relative to it.
+    required: false
+    default: .
+  packages:
+    description: READMEs to update, one "<package name>=<README path>" per line. By default, README.md of the package in package.json.
+    required: false
+  version:
+    description: Package version the links point to. By default, the version in package.json.
+    required: false
+
+runs:
+  using: node24
+  main: dist/index.js
