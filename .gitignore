@@ -26,4 +26,5 @@ pnpm-debug.log*
 /validate-lock-files/
 /validate-node-versions/
 /dep-audit/
+/add-sbom-readme-links/
 /repository-check.yml
