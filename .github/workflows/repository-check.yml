@@ -44,19 +44,19 @@ jobs:
           bun-version: latest
 
       - name: Validate lock files
-        uses: DevExpress/github-actions/validate-lock-files@release
+        uses: DevExpress/github-actions/validate-lock-files@2a3d391813e8005cbc826b45f852589c0049c364 # release
         with:
           target: .
           artifacts: artifacts
 
       - name: Validate Node versions
-        uses: DevExpress/github-actions/validate-node-versions@release
+        uses: DevExpress/github-actions/validate-node-versions@2a3d391813e8005cbc826b45f852589c0049c364 # release
         with:
           target: .
           artifacts: artifacts
 
       - name: Check dependency audit
-        uses: DevExpress/github-actions/dep-audit@release
+        uses: DevExpress/github-actions/dep-audit@2a3d391813e8005cbc826b45f852589c0049c364 # release
         with:
           target: .
           artifacts: artifacts
