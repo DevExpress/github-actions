@@ -36,6 +36,21 @@ describe('setSbomReadmeSection', () => {
     );
   });
 
+  test.each([
+    ['an indented heading', '   ## Support\n\nHelp.\n'],
+    ['a heading underlined with dashes', 'Support\n-------\n\nHelp.\n'],
+    ['a heading underlined with equals signs', 'Support\n=======\n\nHelp.\n'],
+    ['an underlined heading of several lines', 'Support\nand help\n---\n\nHelp.\n'],
+  ])('keeps %s after the replaced section', (_, rest) => {
+    const readme = `# Title\n\n${renderSbomReadmeSection('https://old')}\n\n${rest}`;
+    expect(setSbomReadmeSection(readme, section)).toBe(`# Title\n\n${section}\n\n${rest}`);
+  });
+
+  test('does not take a thematic break for a heading', () => {
+    const readme = `# Title\n\n${renderSbomReadmeSection('https://old')}\n\n---\n\nOld.\n\n## Support\n`;
+    expect(setSbomReadmeSection(readme, section)).toBe(`# Title\n\n${section}\n\n## Support\n`);
+  });
+
   test('is idempotent', () => {
     const once = setSbomReadmeSection('# Title\n\nText.\n', section);
     expect(setSbomReadmeSection(once, section)).toBe(once);
