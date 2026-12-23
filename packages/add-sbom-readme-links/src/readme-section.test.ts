@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'vitest';
-import { getSbomUrl, renderSbomReadmeSection, setSbomReadmeSection } from './readme-section';
+import {
+  getSbomUrl,
+  renderSbomReadmeSection,
+  SBOM_README_HEADING,
+  setSbomReadmeSection,
+} from './readme-section';
 
 const section = renderSbomReadmeSection('https://sbom.devexpress.com/npm/devextreme/26.2.3');
 
@@ -49,6 +54,27 @@ describe('setSbomReadmeSection', () => {
   test('does not take a thematic break for a heading', () => {
     const readme = `# Title\n\n${renderSbomReadmeSection('https://old')}\n\n---\n\nOld.\n\n## Support\n`;
     expect(setSbomReadmeSection(readme, section)).toBe(`# Title\n\n${section}\n\n## Support\n`);
+  });
+
+  test.each([
+    ['backticks', '```bash\n# install\nnpm i\n```'],
+    ['tildes', '~~~\n# install\n~~~'],
+    ['a longer fence around a shorter one', '````md\n```\n# install\n```\n## Usage\n````'],
+    ['a fence line with an info string inside', '```\n```bash\n# install\n```'],
+  ])('replaces a section with fenced code as a whole: %s', (_, code) => {
+    const readme = `# Title\n\n${renderSbomReadmeSection('https://old')}\n\n${code}\n\n## Support\n`;
+    expect(setSbomReadmeSection(readme, section)).toBe(`# Title\n\n${section}\n\n## Support\n`);
+  });
+
+  test('does not take an SBOM heading in fenced code for the section', () => {
+    const readme = `# Title\n\n\`\`\`md\n${SBOM_README_HEADING}\n\`\`\`\n\nText.\n`;
+    expect(setSbomReadmeSection(readme, section)).toBe(`${readme}\n${section}\n`);
+  });
+
+  test('replaces the real section after one shown in fenced code', () => {
+    const sample = `# Title\n\n\`\`\`md\n${SBOM_README_HEADING}\n\`\`\``;
+    const readme = `${sample}\n\n${renderSbomReadmeSection('https://old')}\n`;
+    expect(setSbomReadmeSection(readme, section)).toBe(`${sample}\n\n${section}\n`);
   });
 
   test('is idempotent', () => {

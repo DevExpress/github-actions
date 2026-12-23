@@ -21,6 +21,19 @@ export function renderSbomReadmeSection(url: string): string {
 const ATX_HEADING = /^ {0,3}#{1,2}(?:\s|$)/;
 const SETEXT_UNDERLINE = /^ {0,3}(?:=+|-+)\s*$/;
 
+function blankFencedCode(lines: string[]): string[] {
+  let fence = '';
+  return lines.map((line) => {
+    if (!fence) {
+      fence = /^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/.exec(line)?.[1] ?? '';
+      return fence ? '' : line;
+    }
+    const closing = /^ {0,3}(`{3,}|~{3,})\s*$/.exec(line)?.[1];
+    if (closing?.startsWith(fence)) fence = '';
+    return '';
+  });
+}
+
 function findNextHeading(lines: string[], from: number): number {
   for (let i = from; i < lines.length; i++) {
     if (ATX_HEADING.test(lines[i])) return i;
@@ -38,8 +51,9 @@ function findNextHeading(lines: string[], from: number): number {
 // higher level) or appends one, so a README that already has it is not doubled.
 export function setSbomReadmeSection(readme: string, section: string): string {
   const lines = readme.split('\n');
-  const start = lines.findIndex((line) => line.trimEnd() === SBOM_README_HEADING);
-  const next = start === -1 ? -1 : findNextHeading(lines, start + 1);
+  const scanned = blankFencedCode(lines);
+  const start = scanned.findIndex((line) => line.trimEnd() === SBOM_README_HEADING);
+  const next = start === -1 ? -1 : findNextHeading(scanned, start + 1);
   const before = (start === -1 ? readme : lines.slice(0, start).join('\n')).replace(/\s*$/, '');
   const after = next === -1 ? '' : lines.slice(next).join('\n');
   return [before, section, after].filter(Boolean).join('\n\n').replace(/\s*$/, '\n');
