@@ -7,7 +7,7 @@ inputs:
     required: false
     default: .
   packages:
-    description: READMEs to update, one "<package name>=<README path>" per line. By default, README.md of the package in package.json.
+    description: READMEs to update, one "<package name>=<README path>" per line. Each README can be listed only once. By default, README.md of the package in package.json.
     required: false
   version:
     description: Package version the links point to. By default, the version in package.json.

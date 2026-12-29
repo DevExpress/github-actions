@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'fs';
-import { join } from 'path';
+import { join, resolve } from 'path';
 
 import { getSbomUrl, renderSbomReadmeSection, setSbomReadmeSection } from './readme-section';
 
@@ -47,11 +47,24 @@ function readManifestField(path: string, field: 'name' | 'version'): string {
   return value;
 }
 
+function assertUniqueReadmes(path: string, targets: PackageReadme[]): void {
+  const owners = new Map<string, string>();
+  for (const { name, readme } of targets) {
+    const file = resolve(path, readme);
+    const owner = owners.get(file);
+    if (owner !== undefined) {
+      throw new Error(`README "${readme}" of "${name}" is already listed for "${owner}"`);
+    }
+    owners.set(file, name);
+  }
+}
+
 export function addSbomReadmeLinks({ path, packages, version }: Options): UpdatedReadme[] {
   const listed = parsePackages(packages);
   const targets = listed.length > 0
     ? listed
     : [{ name: readManifestField(path, 'name'), readme: DEFAULT_README }];
+  assertUniqueReadmes(path, targets);
   const packageVersion = version || readManifestField(path, 'version');
 
   // Read every README before writing any, so a wrong path changes nothing.

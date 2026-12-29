@@ -83,6 +83,19 @@ describe('addSbomReadmeLinks', () => {
     expect(read('README.md')).toBe('# A\n');
   });
 
+  test.each(['README.md', './README.md', 'docs/../README.md'])(
+    'changes nothing when README.md is listed again as "%s"',
+    (duplicate) => {
+      write('package.json', JSON.stringify({ version: '1.0.0' }));
+      write('README.md', '# A\n');
+
+      expect(() =>
+        addSbomReadmeLinks({ path: dir, packages: `a=README.md\nb=${duplicate}`, version: '' }),
+      ).toThrow(`README "${duplicate}" of "b" is already listed for "a"`);
+      expect(read('README.md')).toBe('# A\n');
+    },
+  );
+
   test('fails when package.json has no version', () => {
     write('package.json', JSON.stringify({ name: 'a' }));
     write('README.md', '# A\n');
