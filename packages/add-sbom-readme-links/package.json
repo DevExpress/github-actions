@@ -1,0 +1,24 @@
+{
+  "name": "add-sbom-readme-links",
+  "description": "GitHub action that adds SBOM links to package READMEs",
+  "version": "1.0.0",
+  "author": "Developer Express Inc.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "main": "lib/main.js",
+  "scripts": {
+    "clean": "rimraf lib ../../add-sbom-readme-links",
+    "build": "tsc",
+    "test": "tsc --noEmit -p tsconfig.test.json && vitest run --config ../../vitest.config.mts --root .",
+    "dist": "node ../../scripts/bundle-js-action.mjs"
+  },
+  "devDependencies": {
+    "@actions/core": "catalog:",
+    "@types/node": "catalog:",
+    "rimraf": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
