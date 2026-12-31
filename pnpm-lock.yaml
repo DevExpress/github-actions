@@ -22,8 +22,8 @@ catalogs:
       specifier: ^0.38.4
       version: 0.38.4
     rimraf:
-      specifier: ^6.1.4
-      version: 6.1.4
+      specifier: ^6.1.7
+      version: 6.1.7
     typescript:
       specifier: ^5.9.3
       version: 5.9.3
@@ -55,7 +55,7 @@ importers:
         version: 24.13.2
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -79,7 +79,7 @@ importers:
         version: 4.0.7
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       tsx:
         specifier: ^4.23.11
         version: 4.23.11
@@ -115,7 +115,7 @@ importers:
         version: 4.0.7
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -136,7 +136,7 @@ importers:
         version: link:../code-scanning
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -154,7 +154,7 @@ importers:
         version: link:../common
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -163,13 +163,13 @@ importers:
     devDependencies:
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
 
   packages/lgtm:
     devDependencies:
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
 
   packages/pr-filter:
     devDependencies:
@@ -184,7 +184,7 @@ importers:
         version: link:../common
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -193,7 +193,7 @@ importers:
     devDependencies:
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
 
   packages/send-teams-notification:
     devDependencies:
@@ -211,7 +211,7 @@ importers:
         version: 2.0.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -229,7 +229,7 @@ importers:
         version: link:../code-scanning
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -247,7 +247,7 @@ importers:
         version: link:../code-scanning
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -268,7 +268,7 @@ importers:
         version: link:../common
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -289,7 +289,7 @@ importers:
         version: link:../common
       rimraf:
         specifier: 'catalog:'
-        version: 6.1.4
+        version: 6.1.7
       semver:
         specifier: ^7.8.6
         version: 7.8.6
@@ -470,8 +470,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.14':
+    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -689,8 +689,8 @@ packages:
   before-after-hook@4.0.0:
     resolution: {integrity: sha512-q6tR3RPqIB1pMiTRMFcZwuG5T8vwp+vUvEG0vuI6B+Rikh5BfPp2fQ82c925FOs+b0lcFQ8CFrL+KbilfZFhOQ==}
 
-  brace-expansion@5.0.12:
-    resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   call-bind-apply-helpers@1.0.2:
@@ -802,9 +802,9 @@ packages:
     resolution: {integrity: sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==}
     engines: {node: '>= 0.4'}
 
-  glob@14.0.7:
-    resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
-    engines: {node: 18 || 20 || >=22}
+  glob@15.0.20:
+    resolution: {integrity: sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==}
+    engines: {node: 20 || >=22}
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -912,10 +912,6 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  lru-cache@11.5.1:
-    resolution: {integrity: sha512-RPimw/7aMdv2oqRrxKwvZXcPfwBrn/JZ2xYcY9Hus/6LaS3VOAKVWKWgNLCFSiOm1ESXinjsDlidVU7JlnCN2A==}
-    engines: {node: 20 || >=22}
-
   magic-string@1.5.1:
     resolution: {integrity: sha512-moag5MKy0yEu7j9XCuhob2sKCCnflNEAS3hIDi1Pra8zmU+V+A2rLXYzIvibdYWyAXW6ZPhYBMcgGsweR+uEWA==}
 
@@ -931,13 +927,9 @@ packages:
     resolution: {integrity: sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==}
     engines: {node: '>= 0.6'}
 
-  minimatch@11.0.10:
-    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+  minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
     engines: {node: 20 || >=22}
-
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
 
   ms-teams-webhook@2.0.3:
     resolution: {integrity: sha512-HxE7d+WCZE4OBAWbbPLqDZpD0JCOLCLlRQLv2oZI2UPNrq9/uBaHMnKzUPEN8w8Y+RN9eta8fdB7Rqr4UMeQAQ==}
@@ -963,9 +955,9 @@ packages:
   package-json-from-dist@1.0.1:
     resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
 
-  path-scurry@3.0.0:
-    resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
-    engines: {node: 18 || 20 || >=22}
+  path-scurry@4.1.8:
+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
+    engines: {node: 20 || >=22}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -978,8 +970,8 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
-  rimraf@6.1.4:
-    resolution: {integrity: sha512-Fk3reQDVPZUMbEm7Zwxz03BWQMW3V5buSk9aU8OckTrO8A1nQtbqvYsAantGNermwsIsXcuOBqcoJ3HuMELctw==}
+  rimraf@6.1.7:
+    resolution: {integrity: sha512-8teZyUZp1sTo/leSqn0t5ok9SxRS7Lxrdsu5J0fwu5jw4kOyzYV1LOAkO+CqmEuwvVxJPBwYsq2FCM3SiehO3w==}
     engines: {node: 20 || >=22}
     hasBin: true
 
@@ -1240,7 +1232,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
@@ -1411,7 +1403,7 @@ snapshots:
 
   before-after-hook@4.0.0: {}
 
-  brace-expansion@5.0.12:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -1537,11 +1529,10 @@ snapshots:
       dunder-proto: 1.0.1
       es-object-atoms: 1.1.1
 
-  glob@14.0.7:
+  glob@15.0.20:
     dependencies:
-      minimatch: 11.0.10
-      minipass: 7.1.3
-      path-scurry: 3.0.0
+      minimatch: 11.0.31
+      path-scurry: 4.1.8
 
   gopd@1.2.0: {}
 
@@ -1618,8 +1609,6 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  lru-cache@11.5.1: {}
-
   magic-string@1.5.1:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -1632,12 +1621,10 @@ snapshots:
     dependencies:
       mime-db: 1.52.0
 
-  minimatch@11.0.10:
+  minimatch@11.0.31:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.0.12
-
-  minipass@7.1.3: {}
+      '@isaacs/nonrecursive-glob-match': 1.1.14
+      brace-expansion: 5.1.6
 
   ms-teams-webhook@2.0.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
@@ -1657,10 +1644,7 @@ snapshots:
 
   package-json-from-dist@1.0.1: {}
 
-  path-scurry@3.0.0:
-    dependencies:
-      lru-cache: 11.5.1
-      minipass: 7.1.3
+  path-scurry@4.1.8: {}
 
   picocolors@1.1.1: {}
 
@@ -1672,9 +1656,9 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  rimraf@6.1.4:
+  rimraf@6.1.7:
     dependencies:
-      glob: 14.0.7
+      glob: 15.0.20
       package-json-from-dist: 1.0.1
 
   rolldown@1.5.1:
